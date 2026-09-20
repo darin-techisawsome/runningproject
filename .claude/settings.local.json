@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Test-Path node_modules\\\\.package-lock.json; \\(Get-ChildItem node_modules -ErrorAction SilentlyContinue | Measure-Object\\).Count)",
+      "PowerShell(npm install 2>&1)",
+      "PowerShell($paths = @\\(\"C:\\\\Program Files\\\\nodejs\\\\node.exe\",\"C:\\\\Program Files\\\\nodejs\\\\npm.cmd\",\"$env:APPDATA\\\\npm\\\\npm.cmd\",\"$env:LOCALAPPDATA\\\\Programs\\\\nodejs\\\\node.exe\"\\); foreach \\($p in $paths\\) { Write-Output \"$p : $\\(Test-Path $p\\)\" })",
+      "PowerShell(winget --version)",
+      "PowerShell(winget install --id OpenJS.NodeJS.LTS -e --accept-package-agreements --accept-source-agreements --silent)",
+      "PowerShell(Get-ChildItem -Recurse -File src | Select-Object @{n='Path';e={$_.FullName.Replace\\($PWD.Path+'\\\\',''\\)}}, Length | Format-Table -AutoSize)",
+      "PowerShell(Get-Content .env | ForEach-Object { $p = $_.Split\\('='\\); \"$\\($p[0]\\) = [$\\( if\\($p[1]\\){ $p[1].Length } else {0} \\) chars]\" })",
+      "PowerShell(npm run typecheck)",
+      "PowerShell($c = Get-Command node,npm,npx -ErrorAction SilentlyContinue; if\\($c\\){$c | Select-Object Name,Source | Format-Table -AutoSize} else {\"none on PATH\"}; foreach\\($p in @\\(\"$env:ProgramFiles\\\\nodejs\\\\node.exe\",\"$env:LOCALAPPDATA\\\\nvs\",\"$env:APPDATA\\\\npm\\\\npm.cmd\",\"$env:ProgramFiles\\\\nodejs\\\\npm.cmd\"\\)\\){ if\\(Test-Path $p\\){\"FOUND: $p\"} })",
+      "PowerShell(winget install OpenJS.NodeJS.LTS --accept-package-agreements --accept-source-agreements)"
+    ]
+  }
+}

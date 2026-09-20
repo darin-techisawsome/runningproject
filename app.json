@@ -1,0 +1,66 @@
+{
+  "expo": {
+    "name": "CrewRun",
+    "slug": "crewrun",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "crewrun",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": false,
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.crewrun.app",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "CrewRun uses your location to track runs and reveal nearby loot drops.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "CrewRun tracks your runs in the background so you never miss a loot drop."
+      }
+    },
+    "android": {
+      "package": "com.crewrun.app",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION"
+      ],
+      "adaptiveIcon": {
+        "backgroundColor": "#0B0E1A"
+      }
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "CrewRun tracks your runs to reveal nearby loot drops.",
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true,
+          "isIosBackgroundLocationEnabled": true
+        }
+      ],
+      "expo-asset",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash-icon.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#0B0E1A"
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "kotlinVersion": "1.9.25"
+          }
+        }
+      ],
+      "@maplibre/maplibre-react-native"
+    ]
+  }
+}

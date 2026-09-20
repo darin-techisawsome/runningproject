@@ -1,0 +1,15 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Strava OAuth tokens live under users/{uid}/private/*. No client may read or write them —
+    // only the Admin SDK inside Cloud Functions, which bypasses these rules.
+    match /users/{userId}/private/{document=**} {
+      allow read, write: if false;
+    }
+
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}
